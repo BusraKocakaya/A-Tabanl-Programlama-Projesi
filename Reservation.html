@@ -3,38 +3,38 @@
         <title>Reservation</title>
     </head>
     <body>
-        <p>Ad Soyad</p>
-        <input type="text">
-        <p>Telefon</p>
-        <input type="tel">
-        <p>tarih-saat</p>
-        <input type="datetime-local">
-        <p>Kişi sayısı</p>
-        <select>
-            <option>Seçiniz</option>
-            <option>1</option>
-            <option>2</option>
-            <option>3</option>
-            <option>4</option>
-            <option>5</option>
-            <option>6</option>
-            <option>7</option>
-            <option>8</option>
-            <option>9</option>
-            <option>10</option>
-            <option>11</option>
-            <option>12</option>
-            <option>13</option>
-            <option>14</option>
-            <option>15</option>
-            <option>16</option>
-            <option>17</option>
-            <option>18</option>
-            <option>19</option>
-            <option>20</option>
-        </select>
-        <p>E-posta</p>
-        <input type="email">
-        <input type="button" value="kaydet">
+        <form id="rezervasyonFormu">
+            <label for="misafirAdi">Ad Soyad</label>
+            <input id="misafirAdi" type="text" required><br>
+            <label for="telefonNo">Telefon</label>
+            <input id="telefonNo" type="tel" required><br>
+            <label for="rezervasyonTarihi">tarih-saat</label>
+            <input id="rezervasyonTarihi" type="datetime-local" required><br>
+            <label for="misafirSayisi">Kişi sayısı</label>
+            <select id="misafirSayisi" required>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+                <option>11</option>
+                <option>12</option>
+                <option>13</option>
+                <option>14</option>
+                <option>15</option>
+                <option>16</option>
+                <option>17</option>
+                <option>18</option>
+                <option>19</option>
+                <option>20</option>
+            </select><br>
+            <label for="ePosta">E-posta</label>
+            <input id="ePosta" type="email" readonly><br>
+        <input type="button" value="kaydet"></form>
     </body>
 </html>
