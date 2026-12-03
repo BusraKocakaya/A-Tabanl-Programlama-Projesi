@@ -1,3 +1,4 @@
+https://drive.google.com/drive/folders/1FV1437BeScveUnWFBFf6nuLeVfNb6KjP?usp=drive_link
 Proje içerisindeki tüm kod belgeleri VS Code kullanılarak çalıştırılabilir.
 Khan's Palace Restaurant adlı projem bir restoran websitesidir.
 Projemin içinde ana sayfa, rezervasyon sayfası, menü sayfası, yardım ve geri bildirim sayfası ve hakkımızda sayfası html olarak; style.css CSS olarak; Tch.js Javascript olarak bulunmaktadır.
