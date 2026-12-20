@@ -1,40 +1,53 @@
 <html>
     <head>
         <title>Reservation</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="Tch.js" defer></script>
     </head>
     <body>
-        <form id="rezervasyonFormu">
-            <label for="misafirAdi">Ad Soyad</label>
-            <input id="misafirAdi" type="text" required><br>
-            <label for="telefonNo">Telefon</label>
-            <input id="telefonNo" type="tel" required><br>
-            <label for="rezervasyonTarihi">tarih-saat</label>
-            <input id="rezervasyonTarihi" type="datetime-local" required><br>
-            <label for="misafirSayisi">Kişi sayısı</label>
-            <select id="misafirSayisi" required>
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-                <option>6</option>
-                <option>7</option>
-                <option>8</option>
-                <option>9</option>
-                <option>10</option>
-                <option>11</option>
-                <option>12</option>
-                <option>13</option>
-                <option>14</option>
-                <option>15</option>
-                <option>16</option>
-                <option>17</option>
-                <option>18</option>
-                <option>19</option>
-                <option>20</option>
-            </select><br>
-            <label for="ePosta">E-posta</label>
-            <input id="ePosta" type="email" readonly><br>
-        <input type="button" value="kaydet"></form>
+        <header class="ust-menu"><img src="logo.jpeg" width="100" alt="Khan's Palace Logosu">
+            <h1>KHAN'S PALACE</h1>
+            <nav><ul><li><a  href="Khan's-Palace.html">Ana Sayfa</a></li>
+                <li><a  href="About-Us.html">Hakkımızda</a></li>                
+                <li><a  href="helpFeedback.html">Yardım ve geri bildirim</a></li></ul> </nav>
+        </header>
+        <div class="sayfa">
+            <form id="rezervasyonFormu">
+                <label for="misafirAdi">Ad Soyad</label><br>
+                <input id="misafirAdi" type="text" required><br>
+                <label for="telefonNo">Telefon</label><br>
+                <input id="telefonNo" type="tel" required><br>                
+                <label for="rezervasyonTarihi">tarih-saat</label><br>
+                <input id="rezervasyonTarihi" type="datetime-local" required><br>                
+                <label for="misafirSayisi">Kişi sayısı</label><br>
+                <select id="misafirSayisi" required><br>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                    <option>7</option>
+                    <option>8</option>
+                    <option>9</option>
+                    <option>10</option>
+                    <option>11</option>
+                    <option>12</option>
+                    <option>13</option>
+                    <option>14</option>
+                    <option>15</option>
+                    <option>16</option>
+                    <option>17</option>
+                    <option>18</option>
+                    <option>19</option>
+                    <option>20</option>
+                </select>
+                <br>
+                <label for="ePosta">E-posta</label><br>
+                <input id="ePosta" type="email" required><br>
+                <input style="color: white; background-color: rgb(59, 142, 159);" type="submit" value="kaydet">
+            </form>
+        </div>
+        <ul id="rezervasyonListesi"></ul>
     </body>
 </html>
