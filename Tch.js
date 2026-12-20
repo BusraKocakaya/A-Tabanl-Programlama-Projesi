@@ -1,31 +1,66 @@
-let reservations = [];
 const form = document.getElementById("rezervasyonFormu");
 const rezervasyonListesi = document.getElementById("rezervasyonListesi");
 
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
+if(form&&rezervasyonListesi){
+  let reservations =JSON.parse(
+    localStorage.getItem("reservation") || "[]"
+  );
 
-  const name = document.getElementById("misafirAdi").value;
-  const date = document.getElementById("rezervasyonTarihi").value;
-  const telefonNo = document.getElementById("telefonNo").value;
-  const guests = document.getElementById("misafirSayisi").value;
-  const email = document.getElementById("ePosta").value;
+  function showReservations() {
+    rezervasyonListesi.innerHTML = ""; //silinecek
 
-  const reservation = {
-    name: name,
-    date: date,
-    time: telefonNo,
-    guests: guests,
-    email: email
-  };
+    reservations.forEach(function (reservation){
+      const listItem = document.createElement("li");
 
-  reservations.push(reservation);
+      listItem.textContent =
+        reservation.name +"-"+
+        reservation.date + "- Telefon: " +
+        reservation.telefonNo + "-"+
+        reservation.guests + "kişi-" +
+        reservation.email;
+      rezervasyonListesi.appendChild(listItem);
+    });
+  }
 
-  const listItem = document.createElement("li");
-  listItem.textContent =
-    name + " — " + date + ", " + time + " — " + guests + " kişi";
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-  rezervasyonListesi.appendChild(listItem);
+    const reservation = {
+      name : document.getElementById("misafirAdi").value,
+      date : document.getElementById("rezervasyonTarihi").value,
+      telefonNo : document.getElementById("telefonNo").value,
+      guests : document.getElementById("misafirSayisi").value,
+      email : document.getElementById("ePosta").value,
+    };
 
-  form.reset();
+    reservations.push(reservation);
+
+    localStorage.setItem(
+      "reservations",
+      JSON.stringify(reservations)
+    );
+
+    form.reset();
+  });
+
+}
+
+const categoryButtons = document.querySelectorAll(".categoryButton");
+const menuCategories = document.querySelectorAll(".menu-category");
+
+categoryButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const selectedCategory = button.dataset.category;
+
+    menuCategories.forEach(function (category) {
+      if (
+        selectedCategory === "all" ||
+        category.dataset.category === selectedCategory
+      ) {
+        category.style.display = "block";
+      } else {
+        category.style.display = "none";
+      }
+    });
+  });
 });
