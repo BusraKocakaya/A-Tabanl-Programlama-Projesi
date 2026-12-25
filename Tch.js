@@ -64,3 +64,29 @@ categoryButtons.forEach(function (button) {
     });
   });
 });
+
+const helpFeedback = document.getElementById("helpFeedback");
+const formMessage = document.getElementById("formMessage");
+
+if (helpFeedback && formMessage) {
+  helpFeedback.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+      formMessage.textContent = "Lütfen tüm alanları doldurun.";
+      return;
+    }
+
+    if (message.length < 10) {
+      formMessage.textContent = "Mesajınız en az 10 karakter olmalı.";
+      return;
+    }
+
+    formMessage.textContent = "Geri bildiriminiz alındı, teşekkür ederiz!";
+    helpFeedback.reset();
+  });
+}
