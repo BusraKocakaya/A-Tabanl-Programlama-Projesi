@@ -10,13 +10,26 @@
     justify-content: space-between;
     padding: 16px 32px;
     background-color: rgb(189, 91, 15);
+    gap: 20px;
 }
 .ust-menu ul{
     display: flex;
     gap: 24px;
     list-style:none;
     margin: 0;
-    padding: 0;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+    .ust-menu {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ust-menu ul {
+        justify-content: center;
+        padding: 0;
+    }
 }
 .ust menu a{
     text-decoration: none;
@@ -32,7 +45,6 @@ body{
     color: black;
     text-align: center;
 }
-
 
 
 h1
@@ -78,9 +90,17 @@ p {font-family: Arial, Helvetica, sans-serif; color: black; font-size: large; fo
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.bilgi-kartlari,
+.menu-cesitleri {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+}
+
 img {
     height: 100px;
     width: 100px;
+    max-width: 100%;
 }
 
 button {
@@ -97,7 +117,7 @@ button {
 }
 
 form {
-    width: 100%;
+    width: min(100%, 360px);
     max-width: 360px;
     padding: 24px;
     box-sizing: border-box;
@@ -105,6 +125,7 @@ form {
     border-radius: 12px;
     background-color: rgb(189, 91, 15);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    margin: 0 auto;
 }
 
 form input,
@@ -124,5 +145,8 @@ form input[type="submit"] {
     cursor: pointer;
 }
 
-
-
+section {
+    width: min(1100px, 90%);
+    margin-left: auto;
+    margin-right: auto;
+}
